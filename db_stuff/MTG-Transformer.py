@@ -48,4 +48,4 @@ def transform_mtgjson(input_file, output_file):
 
     print(f"Done! {written} rows written, {skipped} rows skipped to {output_file}")
 
-transform_mtgjson('AllPrintings.json', '../../init/02-mtg.sql')
+transform_mtgjson('AllPrintings.json', '../init/02-mtg.sql')
