@@ -1,0 +1,22 @@
+info:
+  name: Get List by Id
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{BASE_URL}}/list/{{LIST_ID}}"
+  auth: inherit
+
+runtime:
+  variables:
+    - name: LIST_ID
+      value: "1"
+      description: List ID
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

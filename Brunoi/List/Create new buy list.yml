@@ -1,0 +1,30 @@
+info:
+  name: Create new buy list
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/list"
+  body:
+    type: json
+    data: |-
+      {
+          "customer_id": "{{CUSTOMER_ID}}",
+          "emp_id": "{{EMP_ID}}"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: CUSTOMER_ID
+      value: "1"
+    - name: EMP_ID
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,32 @@
+info:
+  name: Create a new employee
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/admin/emp"
+  body:
+    type: json
+    data: |-
+      {
+          "emp_fname": "{{FNAME}}",
+          "emp_lname": "{{LNAME}}"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: FNAME
+      value: Chandler
+      description: Employee First Name
+    - name: LNAME
+      value: Sollenberger
+      description: Employee Last Name
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

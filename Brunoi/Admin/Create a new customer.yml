@@ -1,0 +1,36 @@
+info:
+  name: Create a new customer
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/admin/customer"
+  body:
+    type: json
+    data: |-
+      {
+          "fname": "{{FNAME}}",
+          "lname": "{{LNAME}}",
+          "phone_no": "{{PHONE}}",
+          "email": "{{EMAIL}}"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: FNAME
+      value: Allen
+    - name: LNAME
+      value: Huang
+    - name: PHONE
+      value: "3205431232"
+    - name: EMAIL
+      value: bigchina@yahoo.com
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

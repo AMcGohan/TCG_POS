@@ -1,0 +1,36 @@
+info:
+  name: Add to buy list
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/list/{{LIST_ID}}"
+  body:
+    type: json
+    data: |-
+      {
+          "card_id": "{{CARD_ID}}",
+          "price_id": "{{PRICE_ID}}",
+          "quantity": "{{QUANTITY}}"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: LIST_ID
+      value: "1"
+    - name: CARD_ID
+      value: "46552"
+    - name: PRICE_ID
+      value: "1"
+    - name: QUANTITY
+      value: "3"
+      description: Amount of cards to buy
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
